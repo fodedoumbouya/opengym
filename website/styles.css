@@ -135,9 +135,7 @@ h3 { font-size: clamp(19px, 2.3vw, 21px); letter-spacing: -.02em; line-height: 1
    it, so a reader always knows where they are and how to get out. */
 nav {
   position: sticky; top: 0; z-index: 90;
-  background: rgba(0, 0, 0, .68);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  background: #000;
   border-bottom: 1px solid var(--hair-soft);
   padding-top: env(safe-area-inset-top);
 }
@@ -305,10 +303,7 @@ body.menu-open .navsheet {
   bottom: max(16px, env(safe-area-inset-bottom));
   display: inline-flex; align-items: center; gap: 9px;
   min-height: 44px; padding: 0 19px 0 16px; border-radius: 999px; cursor: pointer;
-  /* Opaque enough to read against running text on its own, so the pill still works
-     where backdrop-filter does not. */
-  background: rgba(20, 21, 24, .94);
-  backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+  background: #17181b;
   border: 1px solid var(--hair);
   color: var(--fg-2); font-size: 14px; font-weight: 500; letter-spacing: -.01em;
   box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
@@ -364,8 +359,7 @@ body.contents-open .side {
    below the bar: the header stays legible whatever is open. */
 body::after {
   content: ""; position: fixed; inset: var(--nav-b, 54px) 0 0; z-index: 70;
-  background: rgba(0, 0, 0, .55);
-  backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  background: rgba(0, 0, 0, .6);
   opacity: 0; pointer-events: none;
   transition: opacity .3s var(--ease);
 }
@@ -429,11 +423,6 @@ body.menu-open::after, body.contents-open::after { opacity: 1; pointer-events: a
   margin: clamp(34px, 6vw, 56px) auto 0;
   width: min(300px, 68vw);
 }
-.hero-stage::before {
-  content: ""; position: absolute; inset: -12% -46% 14%;
-  background: radial-gradient(closest-side, rgba(163, 230, 53, .2), transparent 72%);
-  filter: blur(10px); pointer-events: none;
-}
 .hero-stage .device {
   position: relative;
   padding-bottom: 0; border-radius: 42px 42px 0 0;
@@ -443,12 +432,6 @@ body.menu-open::after, body.contents-open::after { opacity: 1; pointer-events: a
   object-fit: cover; object-position: top center;
   border-radius: 34px 34px 0 0;
 }
-.hero-fade {
-  position: relative; z-index: 2;
-  height: clamp(80px, 12vw, 130px);
-  margin-top: clamp(-130px, -12vw, -80px);
-  background: linear-gradient(180deg, transparent, var(--bg) 78%);
-}
 
 /* ------------------------------------------------------------ device frame */
 
@@ -456,9 +439,8 @@ body.menu-open::after, body.contents-open::after { opacity: 1; pointer-events: a
   --bz: 9px;
   position: relative; container-type: inline-size;
   padding: var(--bz); border-radius: 42px;
-  background: linear-gradient(155deg, #34363b, #17181b 42%, #0a0b0c 100%);
-  box-shadow: 0 40px 90px -28px rgba(0, 0, 0, .95),
-              inset 0 0 0 1px rgba(255, 255, 255, .07);
+  background: #17181b;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
 }
 .device > img, .device > picture > img, .device > iframe, .device > .device-slot {
   width: 100%; border: 0; border-radius: 34px; background: #000; display: block;
@@ -606,7 +588,7 @@ section { padding: var(--sec) 0 0; }
   background: var(--surface); border: 1px solid var(--hair-soft);
   border-radius: var(--r-l); padding: clamp(24px, 3.2vw, 34px);
 }
-.card.hl { border-color: rgba(163, 230, 53, .32); background: linear-gradient(180deg, rgba(163, 230, 53, .05), transparent 55%), var(--surface); }
+.card.hl { border-color: var(--acc); }
 .card .ic { width: 38px; height: 38px; color: var(--acc); margin-bottom: 16px; }
 .card .ic svg { width: 100%; height: 100%; }
 .card h3 { font-size: clamp(21px, 2.6vw, 25px); }
@@ -949,43 +931,6 @@ table.cfg td:first-child { white-space: nowrap; width: 1%; padding-right: 26px; 
 /* Touch scrolls; the arrows are for pointers that cannot swipe. */
 @media (hover: none) { .frail-nav { display: none; } }
 
-
-/* ------------------------------------------------------------ first-visit intro
-   The hero settles in on the first load of a visit instead of appearing all at once.
-   Deliberately the same movement as the scroll reveals below the fold (a short rise
-   and a fade) so it reads as one behaviour rather than an effect. Runs once per tab:
-   site.js sets .intro, and clears it after the last child has finished. */
-
-.js.intro .hero .eyebrow,
-.js.intro .hero h1,
-.js.intro .hero .lead,
-.js.intro .hero .actions,
-.js.intro .hero-stage {
-  opacity: 0;
-  animation: introUp .85s var(--ease) forwards;
-}
-.js.intro .hero .eyebrow { animation-delay: .04s; }
-.js.intro .hero h1       { animation-delay: .12s; }
-.js.intro .hero .lead    { animation-delay: .24s; }
-.js.intro .hero .actions { animation-delay: .34s; }
-.js.intro .hero-stage    { animation-delay: .42s; animation-duration: 1.05s; }
-@keyframes introUp {
-  from { opacity: 0; transform: translateY(18px); }
-  to   { opacity: 1; transform: none; }
-}
-/* The phone in the hero lifts a little further, so it arrives last and reads as depth. */
-.js.intro .hero-stage { animation-name: introRise; }
-@keyframes introRise {
-  from { opacity: 0; transform: translateY(34px) scale(.985); }
-  to   { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .js.intro .hero .eyebrow,
-  .js.intro .hero h1,
-  .js.intro .hero .lead,
-  .js.intro .hero .actions,
-  .js.intro .hero-stage { opacity: 1; animation: none; }
-}
 
 /* ------------------------------------------------------- rail: subchapters
    Chapters are .side-link rows inside a .side-group; the group's subchapters sit
