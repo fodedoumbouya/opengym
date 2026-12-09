@@ -31,20 +31,12 @@
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" as="image" type="image/webp" imagesrcset="img/home-v2-480.webp 480w, img/home-v2-600.webp 600w, img/home-v2-1170.webp 1170w" imagesizes="(max-width: 700px) 62vw, 300px" fetchpriority="high">
-<link rel="stylesheet" href="styles.css?v=34">
+<link rel="stylesheet" href="styles.css?v=35">
 <!-- Marks that JS is alive before first paint, so the scroll-reveal styles never
      hide content from a browser that will not run them. -->
 <script>
-/* Before first paint: .js arms the scroll reveals, .intro plays the hero entrance once per
-   tab. Deferred scripts run too late for this; the hero would paint, then vanish and
-   animate back in. site.js takes .intro off again when the animation ends. */
+/* Before first paint: .js arms the scroll reveals. Deferred scripts run too late for this. */
 document.documentElement.className += ' js'
-try {
-  if (!sessionStorage.getItem('og-intro')) {
-    sessionStorage.setItem('og-intro', '1')
-    document.documentElement.className += ' intro'
-  }
-} catch (e) { document.documentElement.className += ' intro' }
 </script>
 <!-- Umami web analytics for opengym.ch (self-hosted, cookieless). -->
 <script defer src="https://stats.duarte-santos.ch/script.js" data-website-id="db36019e-50f4-453c-9c56-d0588aefe233"></script>
@@ -635,6 +627,6 @@ try {
   </div>
 </div></footer>
 
-<script src="site.js?v=33" defer></script>
+<script src="site.js?v=35" defer></script>
 </body>
 </html>
